@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PDF Speed Tools
+GenericName=Déverrouilleur PDF
+Comment=Retire la protection par mot de passe d'un fichier PDF en local et hors ligne
+Exec=pdf-speed-tools
+Terminal=false
+Categories=Utility;Office;
+MimeType=application/pdf;
+Keywords=pdf;password;unlock;decrypt;

@@ -1,0 +1,7 @@
+# Lie statiquement le runtime Visual C++ (vcruntime140.dll) dans l'exécutable Windows
+# afin de produire un `.exe` 100 % autonome, même sur un Windows sans redistribuable C++.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

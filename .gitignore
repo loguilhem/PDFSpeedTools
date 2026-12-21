@@ -1,0 +1,7 @@
+/target
+Cargo.lock
+*.deb
+*.rpm
+*.exe
+.DS_Store
+Thumbs.db
