@@ -1,15 +1,26 @@
-# PDF Speed Tools
+# PDF Speed Tools (PDFST)
 
 Utilitaire desktop minimaliste, **100 % local et hors ligne**, écrit en **Rust** (`eframe` / `egui`, `rfd`, `lopdf`), permettant de retirer la protection par mot de passe d'un fichier PDF dont vous connaissez le mot de passe.
 
-## Fonctionnement & sécurité
+> **Pourquoi ce projet ?**
+> J'ai créé cet outil comme une **démonstration concrète de ce qu'il est possible de concevoir en moins de 10 prompts** — de l'architecture Rust jusqu'au binaire Windows autonome avec son icône et le packaging Linux `.deb` / `.rpm`.
+> Ce logiciel est **complètement libre et gratuit** (licence **MIT**, open source, sans publicité, sans abonnement et sans aucune télémétrie).
+>
+> *English summary: Minimalist, 100% local & offline Rust desktop tool to unlock password-protected PDFs (RC4, AES-128, AES-256). Built as a demo of what can be shipped in under 10 prompts — completely free and open source under the MIT license.*
 
-- **100 % local** : aucune requête réseau, aucune télémétrie, aucune persistance d'état sur disque.
+---
+
+## Fonctionnalités & sécurité
+
+- **Bilingue Français / Anglais** : détecte automatiquement la langue de votre système d'exploitation au démarrage, avec un bouton **FR / EN** pour basculer instantanément.
+- **Interface contrastée Clair / Sombre** : s'adapte au thème système par défaut avec une bascule **Mode clair / Mode sombre** et une fenêtre **À propos** (auteur, licence, confidentialité).
+- **100 % local et hors ligne** : aucune requête réseau, aucune persistance d'état sur disque.
 - **Confidentialité du mot de passe** : aucun log du mot de passe ; le tampon mémoire est effacé via `zeroize` après enregistrement, lors d'une réinitialisation et à la fermeture de l'application.
 - **Architecture** :
   - `src/pdf.rs` : logique métier (déchiffrement, gestion des erreurs, nommage `<nom_original>_unlocked.pdf`, sauvegarde, tests unitaires).
-  - `src/app.rs` : interface graphique minimaliste (`eframe::App`).
-  - `src/main.rs` : point d'entrée natif.
+  - `src/i18n.rs` : détection de la langue OS et traductions FR / EN.
+  - `src/app.rs` : interface graphique `eframe::App` (thèmes haute lisibilité, fenêtre À propos).
+  - `src/main.rs` : point d'entrée natif et intégration de l'icône.
 
 ### Chiffrements PDF pris en charge (`lopdf`)
 
@@ -47,7 +58,7 @@ Utilitaire desktop minimaliste, **100 % local et hors ligne**, écrit en **Rust*
 cargo run --release
 ```
 
-Exécuter les tests unitaires (RC4-128, AES-128, AES-256, PDF non chiffré et corrompu) :
+Exécuter les tests unitaires (RC4-128, AES-128, AES-256, PDF non chiffré/corrompu, détection de langue) :
 
 ```bash
 cargo test
@@ -63,7 +74,7 @@ cargo test
 cargo build --release
 ```
 
-Le binaire est généré dans : `target\release\pdf-speed-tools.exe` (lancé sans fenêtre console grâce à `windows_subsystem = "windows"`, et lié statiquement au runtime C++ via `.cargo/config.toml` pour être 100 % autonome sans `vcruntime140.dll`).
+Le binaire est généré dans : `target\release\pdf-speed-tools.exe` (lancé sans fenêtre console grâce à `windows_subsystem = "windows"`, icône intégrée via `build.rs`, et lié statiquement au runtime C++ via `.cargo/config.toml` pour être 100 % autonome sans `vcruntime140.dll`).
 
 ### Via cross-compilation depuis Linux (MinGW)
 
@@ -124,3 +135,9 @@ Installation locale :
 ```bash
 sudo dnf install ./target/generate-rpm/pdf-speed-tools-*.rpm
 ```
+
+---
+
+## Licence
+
+Distribué librement et gratuitement sous licence **MIT** — voir le fichier [LICENSE](LICENSE).

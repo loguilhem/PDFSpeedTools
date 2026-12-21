@@ -3,8 +3,8 @@ name = "pdf-speed-tools"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
-authors = ["PDFSpeedTools Contributors"]
-description = "Utilitaire desktop local et hors ligne pour retirer le mot de passe d'un fichier PDF"
+authors = ["Guilhem Villarroya"]
+description = "Utilitaire desktop local et hors ligne pour retirer le mot de passe d'un fichier PDF / Local offline PDF password remover"
 license = "MIT"
 readme = "README.md"
 keywords = ["pdf", "decrypt", "unlock", "desktop", "egui"]
@@ -14,6 +14,7 @@ categories = ["gui", "command-line-utilities"]
 eframe = "0.38"
 lopdf = "0.48"
 rfd = "0.18"
+sys-locale = "0.3"
 zeroize = "1.8"
 
 [target.'cfg(windows)'.build-dependencies]
@@ -30,8 +31,8 @@ panic = "abort"
 # Configuration du paquet Debian / Ubuntu (.deb) via `cargo-deb`
 # ==============================================================================
 [package.metadata.deb]
-maintainer = "PDFSpeedTools Contributors <maintainer@example.com>"
-copyright = "2026, PDFSpeedTools Contributors"
+maintainer = "Guilhem Villarroya"
+copyright = "2026, Guilhem Villarroya"
 license-file = ["LICENSE", "0"]
 extended-description = """\
 PDF Speed Tools est un utilitaire desktop minimaliste, 100 % local et hors ligne, \
